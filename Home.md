@@ -31,3 +31,6 @@ Another analog input. It's one of the most common temperature sensors in DIY ele
 In order to make the software of easy-access to everyone I chose to develop this project in the Arduino IDE enviroment. However, someone might like mre use a native C languange environment, like AveStudio by Atmel. That's why I put all the raw software, fully commented, in addiction to the Library, that is of course much more user-friendly, but also more complicated to fully undrstand. 
 ###Library
 In case you want to use the library, just unzip the folder and copy it into the "libraries" path in your Arduino Folder. Open again the IDE and you will find the library accessible by the `#include`command and in the "file->examples" menu you'll find some commentated example to get familiar with the method and classes of the libray.
+###Raw Sketches
+As I said, you might dislike the arduino environment, preferring a more direct way of coding. If you enter in this class, you'll like the raw sketches, where I explain the basis of the cose: an array of bits for numbers and letters and the bitmath applyed to display the 
+Even if I tried to make all clear with the comments, let me explain some more here, pasting the code you'll find in the Software Branch.
