@@ -5,16 +5,24 @@ Please refere to the kickstarter page for knowing more about the project:
 
 ## Electronics - A look inside
 
-As said in the page, here we can explore more in depth the electronics around Dotty. First of all, let me list all the components soldered on the PCB and how to access them:
+As said in the Kick page, here we can explore more in depth the electronics around Dotty. First of all, let me list all the components soldered on the PCB and how to access them:
 
-* **Atmega 32u4**: the "brain" of dotty. This little AVR microcontroller is the center of all the calcs that Dotty have to make: it controls the display, the sensors. and the I/O pins availlable in the back. The chip can be programmed both via USB and ISP.
+* **Atmega 32u4**: the "brain" of dotty. This little AVR microcontroller is the center of all the calcs that Dotty have to make: it controls the display, the sensors and all the I/O pins availlable in the back. The chip can be programmed both via USB and ISP. 
 * **MCP23017s**: there are two, they control the display, with a total of 16+16 outputs. Those I/O expanders work on i2c bus and have 0x20 and 0x21 addresses.
 * **LM358**: is the pre-amplifier of the microphone. Amplyfing the micropfone is needed to make the clapper work, . You can access it by analog pin #3, and, if you accept come hint, think about a remote noise detector, or even a registrator
 * **DS18b20**: that one is one of the most famous analog temperature sensors. You can read it on analog pin #2, with the accuracy of 0.1°C from -40° to +80°.
 
+### Focus on Atmega 32u4.
+Here we're going to look thrught the programmation options of the Atmega 32u4:
+* USB: If you choose USb, you'll need a bootloader (also Optiboot from Arduino works well). For more information about this, I advice you to look at [Ardiono toutorial](avrdude -c arduino -p atmega328 -P COMPORT -b 19200 -U flash:w:filetoburn.hex).
+* ISP: If you choose ISP you should have an AVR programmer (also Arduino has this funcion, just look at the ArduinoISP sketch in the "exemples" folders of the IDE) and some software. I advice to use [http://www.nongnu.org/avrdude/](AVRDude) for flashing, I feel comfortable with this tool and it is quite easy to use. After installing, lauch the prompt and type `avrdude` for help and a list of funcions. In particular, you'll need those functions: `-c arduino -p atmega32u4 -P COMPORT -b 19200 -U flash:w:filetoburn.hex` where (-c) selects the compiler, (-p) selects the chip you'll using, (-P) selects the COM port you use, (-b) selects the bitrate, (-U) to finally writes on the chip. 
+
+
 ### Focus on MPCs. 
-Since display's current consumption values are inside the range of this ICs, to light up a dot one will have to be 5V and the other off, at a GND state. I also used a very simple multiplex scheme, in order to have only 32 pins instead of the 512 that shuold be needed to control every single led. Doing so, I connected all the row pins, which are the anode of the leds, to the 0x20 MCP, and the coloumn, which is the cathode, to the 0x21 MPC.
-Due to avoid short circuits, I put a 100Ω resistor on every the anode pin of very row. If you want a brighter display you could bypass those resisters, but BE CAREFUL! Leds ALWAYS needs resistors, you can do so at your own risk. I'm sayng that because the multiple is inteded to work sequentially on rows, and so that creates a PWM duty cycle. If you carefully set this duty cycle to the right amount you can have a brighter dislay bypassing the reisteros, but, again, be careful: a continous current on every led will burn your display!
+Since display's current consumption values are inside the range of this ICs, to light up a dot one will have to be 5V and the other off, at a GND state. I also used a very simple multiplex scheme, in order to have only 32 pins instead of the 512 that shuold be needed to control every single led, without complying uselessly the schematic and programmation. Doing so, I connected all the row pins, which are the anode of the leds, to the MCP addressed 0x20, and the coloumn, which is the cathode, to the MPC addressed 0x21.
+About how to communicate with MCPs, I advice you to look at the Microchip Datasheet, accessible [http://ww1.microchip.com/downloads/en/DeviceDoc/21952b.pdf](Here). 
+**DANGER!!**
+Due to avoid short circuits, I put a 100Ω resistor on every the anode pin of very row. If you want a brighter display you could bypass those resisters, but **BE CAREFUL**! Leds ALWAYS needs resistors, you do it at your own risk. Let me explain this more in depth. The multiplex is inteded to work sequentially on rows, and that creates a PWM effects on LED. It should be about a 65.5%, but it only came form calcs, and I cannot guarantee this value. So, concluding, If you carefully set this duty cycle to the right amount you can have a brighter dislay bypassing the reisteros, but, again, be careful: a continous current on every led will burn your display!
 
 ### Focus on LM358
 This IC is connected to pin #3, and amplyfies the input of the microphone. Here you can use the serial monitor to set the  values that fits to you: for example, if you use Dotty in a quite noisy environment, you can trim the offset of the mic to turn on the dslay to an higher value. The LM gives an analog output, that is dived by 1024 step by the internal Atemga ADC. Read it by the serial monitor and trim the values on the library. You want use the mic for something more? Of course you can! Making a noise detector? A registrator (yeah! It's possible, but requires a bit of external elecronics)? You can, just program your Dotty to do whatever you want!
