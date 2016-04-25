@@ -41,10 +41,6 @@ In order to make the software of easy-access to everyone I chose to develop this
 As I said, you might dislike the arduino environment, preferring a more direct way of coding. If you enter in this class, you'll like the raw sketches, where I explain the basis of the code, like the array of bits used to store numbers and letters and the bitmath applyed to display them. 
 I think that the code is quite self-explaining, so I won't add anything else below this chapter. For every question, however, please ask!
 
-###Library
-In case you want to use the library, just unzip the folder and copy it into the "libraries" path in your Arduino Folder. Open again the IDE and you will find the library accessible by the `#include`command and in the "file->examples" menu you'll find some commentated example to get familiar with the method and classes of the libray.
-Here I explain some methods:
-* 
 
 Thank you for reading up to here! I hope to have been the clearest possible. Please add commment and notify changes or erros, I know for sure it can be bettered  ;)
 
