@@ -33,13 +33,14 @@ The LM358 gives an analogue output, that is divided by 1024 step by the internal
 ### Focus on LM35.
 Another analogue output, the temperature sensor. It's one of the most common temperature sensors in DIY electronics, and you can find tons of material online about this little guy. It is accessible on analogue pin #0, and the accuracy is about 0.5°C with a range from -40° to +80°. In order to read negative values, I had to raise the Vo with two diodes. So when reading please keep in mind a 1.4V offset. All the scale is shifted by this value: for instance, 0°C is now read as 1.4V. The sensitivity of the sensor is 10mV/C°, as reported in the datasheet. A simple conversion to F or K (for the real scientists) is quite easy to implement it in the code.
 
-##Software
+## Software
 In order to make the software of easy-access to everyone, I chose to develop this project in the Arduino IDE environment. However, someone might like more using a native C language environment, like AvrStudio by Atmel. That's why I put all the raw software, fully commented, in addition to the Library, that is more easy to use for the end user, but can be less clear to understand. 
 
-###Raw Sketches
+### Raw Sketches
 As I said, you might dislike the Arduino environment, preferring a more direct way of coding. Raw sketches are fully commented and include the encoding of bits used to store numbers and letters and the bit-math applied to display them. 
 I think that the code is quite self-explaining, so I won't add anything else in this chapter. For every question, however, please ask! You are an email away from me!
 
+# Thanks!
 
 Thank you for reading up to here! I hope I have been the clearest possible. Please add comments and notify any errors, I always have lots to learn ;)
 
