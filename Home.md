@@ -40,7 +40,7 @@ In order to make the software of easy-access to everyone, I chose to develop thi
 As I said, you might dislike the Arduino environment, preferring a more direct way of coding. Raw sketches are fully commented and include the encoding of bits used to store numbers and letters and the bit-math applied to display them. 
 I think that the code is quite self-explaining, so I won't add anything else in this chapter. For every question, however, please ask! You are an email away from me!
 
-# Thanks!
+## Thanks!
 
 Thank you for reading up to here! I hope I have been the clearest possible. Please add comments and notify any errors, I always have lots to learn ;)
 
